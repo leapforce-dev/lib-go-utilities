@@ -27,7 +27,7 @@ func IsLetter(s string) bool {
 	return true
 }
 
-func NormalizeString(s string, removeSymbols bool, removeRegex *string) string {
+func NormalizeString(s string, removeSymbols bool, removeRegex *string, replaceWith *string) string {
 	s = strings.TrimSpace(s)
 
 	if s == "" {
@@ -109,14 +109,19 @@ func NormalizeString(s string, removeSymbols bool, removeRegex *string) string {
 		}
 	}
 
+	replaceWith_ := ""
+	if replaceWith != nil {
+		replaceWith_ = *replaceWith
+	}
+
 	if removeRegex != nil {
 		re := regexp.MustCompile(*removeRegex)
-		result = re.ReplaceAllString(result, "")
+		result = re.ReplaceAllString(result, replaceWith_)
 	}
 
 	if removeSymbols {
 		re := regexp.MustCompile(`[^\w|\s]`)
-		result = re.ReplaceAllString(result, "")
+		result = re.ReplaceAllString(result, replaceWith_)
 	}
 
 	return result
